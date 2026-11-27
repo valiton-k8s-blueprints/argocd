@@ -67,3 +67,8 @@ spec:
           name: openstack-manila-csi-controllerplugin
           jsonPointers:
             - /rules
+        - group: rbac.authorization.k8s.io
+          kind: ClusterRole
+          name: openstack-manila-csi-nodeplugin
+          jsonPointers:
+            - /rules
