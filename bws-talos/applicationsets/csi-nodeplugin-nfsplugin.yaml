@@ -1,0 +1,53 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: csi-nodeplugin-nfsplugin
+  namespace: argocd
+spec:
+  goTemplate: true
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - merge:
+        mergeKeys: [server]
+        generators:
+          - clusters:
+              values:
+                addonVersion: feature/manila
+                addonRepository: https://github.com/valiton-k8s-blueprints/kustomize.git
+          - clusters:
+              selector:
+                matchLabels:
+                  environment: staging
+              values:
+                addonVersion: feature/manila
+          - clusters:
+              selector:
+                matchLabels:
+                  environment: production
+              values:
+                addonChartVersion: csi-nodeplugin-nfsplugin-bp.0
+  template:
+    metadata:
+      name: csi-nodeplugin-nfsplugin
+    spec:
+      project: default
+      source:
+        repoURL: '{{.values.addonRepository}}'
+        path: csi-nodeplugin-nfsplugin
+        targetRevision: '{{.values.addonVersion}}'
+        kustomize:
+          images:
+            - name: registry.k8s.io/sig-storage/nfsplugin:v4.13.6
+              newTag: v4.13.6
+      destination:
+        namespace: manila-csi-plugin
+        name: '{{.name}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
