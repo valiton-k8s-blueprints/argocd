@@ -39,8 +39,7 @@ spec:
         targetRevision: '{{.values.addonVersion}}'
         kustomize:
           images:
-            - name: registry.k8s.io/sig-storage/nfsplugin:v4.13.6
-              newTag: v4.13.6
+            - registry.k8s.io/sig-storage/nfsplugin:v4.13.6
       destination:
         namespace: manila-csi-plugin
         name: '{{.name}}'
