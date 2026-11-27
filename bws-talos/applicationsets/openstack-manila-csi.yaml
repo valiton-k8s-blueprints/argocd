@@ -61,9 +61,9 @@ spec:
           - CreateNamespace=true
           - ServerSideApply=true
           - RespectIgnoreDifferences=true
-        ignoreDifferences:
-          - group: rbac.authorization.k8s.io
-            kind: ClusterRole
-            name: openstack-manila-csi-controllerplugin
-            jsonPointers:
-              - /rules
+      ignoreDifferences:
+        - group: rbac.authorization.k8s.io
+          kind: ClusterRole
+          name: openstack-manila-csi-controllerplugin
+          jsonPointers:
+            - /rules
